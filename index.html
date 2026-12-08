@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sans Google : reprendre la main sur son téléphone</title>
+<meta name="description" content="Un guide pas à pas, en français, pour quitter Google sur son téléphone Android : système, magasins d'applis, applis libres, récupération des données, réglages et sauvegardes. Liste à cocher, aucune donnée envoyée.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23102a24'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' stroke='%23ffd84d' stroke-width='3.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+/* Aucune police ni ressource externe : la page ne contacte personne. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0e1513);--soft:light-dark(#f2f6f4,#16201d);--line:light-dark(#d9e2de,#2a3632);
+  --ink:light-dark(#122019,#e8efeb);--mute:light-dark(#52625b,#9fb0a9);
+  --deep:#102a24;--accent:light-dark(#0f7a5a,#5fd3a6);--sun:#ffd84d;--warn:light-dark(#a8481c,#ff9d6e)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;overflow-x:clip}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible,label:focus-within{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(5vw,18px)}
+header.hero{background:var(--deep);color:#eef6f2}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;align-items:center;padding-top:56px;padding-bottom:56px}
+.hero h1{font-size:clamp(34px,5.4vw,54px);line-height:1.05;margin:0 0 18px;text-wrap:balance;letter-spacing:-.5px}
+.hero p{font-size:19px;color:#c9ddd5;margin:0 0 22px;max-width:36em}
+.hero .cta{display:inline-flex;align-items:center;gap:10px;background:var(--sun);color:#1b1a10;font-weight:700;padding:13px 22px;border-radius:999px;text-decoration:none;min-height:48px}
+.meter{background:#173b33;border-radius:22px;padding:26px}
+.meter .big{font-size:56px;font-weight:800;line-height:1;color:var(--sun)}
+.meter .of{color:#c9ddd5}
+.bar{height:14px;background:#0b211c;border-radius:99px;overflow:hidden;margin:16px 0 10px}
+.bar i{display:block;height:100%;width:0;background:var(--sun);border-radius:99px;transition:width .5s}
+.meter small{color:#a9c4b9;font-size:14px}
+.meter button{margin-top:14px;background:none;border:1px solid #4d6f64;color:#c9ddd5;border-radius:99px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer;min-height:40px}
+nav.steps{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.steps .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+nav.steps a{flex:none;text-decoration:none;color:var(--ink);background:var(--soft);border-radius:99px;padding:8px 14px;font-size:15px;white-space:nowrap}
+nav.steps a .n{font-weight:800;color:var(--accent);margin-right:4px}
+nav.steps a.done{background:color-mix(in srgb,var(--accent) 18%,var(--bg))}
+section.step{padding:56px 0 20px;border-bottom:1px solid var(--line)}
+.step header{display:flex;gap:18px;align-items:flex-start;margin-bottom:8px}
+.num{flex:none;width:52px;height:52px;border-radius:16px;background:var(--deep);color:var(--sun);display:grid;place-items:center;font-size:24px;font-weight:800}
+h2{font-size:clamp(26px,3.4vw,34px);line-height:1.1;margin:4px 0 6px;text-wrap:balance}
+.lead{color:var(--mute);margin:0;max-width:44em}
+.todo{list-style:none;padding:0;margin:22px 0 10px;display:grid;gap:10px}
+.todo li label{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer}
+.todo input{appearance:none;width:26px;height:26px;margin:0;border:2px solid var(--accent);border-radius:8px;display:grid;place-items:center;cursor:pointer;background:var(--bg)}
+.todo input:checked{background:var(--accent)}
+.todo input:checked::after{content:"";width:12px;height:7px;border:3px solid var(--bg);border-top:0;border-right:0;transform:translateY(-2px) rotate(-45deg)}
+.todo b{display:block}
+.todo span{color:var(--mute);font-size:15.5px}
+.todo li:has(input:checked) b{text-decoration:line-through;text-decoration-color:var(--accent);opacity:.7}
+.note{border-left:4px solid var(--sun);background:var(--soft);padding:12px 16px;border-radius:0 12px 12px 0;margin:18px 0;font-size:15.5px}
+.note.warn{border-color:var(--warn)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin:20px 0}
+.card{border:1px solid var(--line);border-radius:16px;padding:18px}
+.card h3{margin:0 0 6px;font-size:19px}
+.card p{margin:0;color:var(--mute);font-size:15.5px}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;border-radius:99px;padding:2px 9px;background:color-mix(in srgb,var(--accent) 16%,var(--bg));color:var(--accent);margin-left:6px;vertical-align:2px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 14px}
+.filters button{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:8px 14px;cursor:pointer;min-height:40px}
+.filters button[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
+.search{width:100%;max-width:420px;font:inherit;font-size:16px;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+table.apps{width:100%;border-collapse:collapse;margin:8px 0 18px}
+.apps th{text-align:left;font-size:13px;color:var(--mute);font-weight:700;border-bottom:2px solid var(--line);padding:8px 10px}
+.apps td{border-bottom:1px solid var(--line);padding:12px 10px;vertical-align:top}
+.apps td:first-child{font-weight:700;white-space:nowrap}
+.apps .alt{display:flex;flex-wrap:wrap;gap:6px 14px}
+.apps .alt a{font-weight:600}
+.apps .alt small{color:var(--mute);font-weight:400}
+.empty{color:var(--mute);padding:10px 0}
+footer{background:var(--deep);color:#c9ddd5;padding:44px 0;margin-top:56px;font-size:15px}
+footer a{color:var(--sun)}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr);padding-top:38px;padding-bottom:38px;gap:26px}}
+@media(max-width:600px){
+  body{font-size:16px}
+  .apps thead{display:none}.apps tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}
+  .apps td{border:0;padding:3px 0}.apps td:first-child{white-space:normal}
+  .num{width:42px;height:42px;font-size:20px;border-radius:12px}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Reprendre la main sur son téléphone, sans Google</h1>
+      <p>Un guide en sept étapes, à suivre à son rythme : changer de système ou limiter Google, trouver des applis libres, récupérer ses données, régler son téléphone et sauvegarder sans cloud.</p>
+      <a class="cta" href="#etape-1">Commencer le guide ↓</a>
+    </div>
+    <div class="meter" aria-live="polite">
+      <div><span class="big" id="done">0</span> <span class="of">étapes cochées sur <span id="total">0</span></span></div>
+      <div class="bar"><i id="fill"></i></div>
+      <small>Tes coches restent dans ce navigateur. Cette page n'envoie rien, n'utilise ni cookie ni traqueur, et ne charge rien depuis d'autres sites.</small><br>
+      <button type="button" id="reset">Tout décocher</button>
+    </div>
+  </div>
+</header>
+
+<nav class="steps" aria-label="Étapes">
+  <div class="wrap" id="nav"></div>
+</nav>
+
+<main class="wrap">
+
+<section class="step" id="etape-1" data-title="Le système">
+  <header><div class="num">1</div><div>
+    <h2>Choisir son système</h2>
+    <p class="lead">Le plus efficace est un Android sans les services Google. Sinon, on peut garder son téléphone et réduire fortement ce que Google reçoit.</p>
+  </div></header>
+  <div class="grid2">
+    <div class="card"><h3>GrapheneOS <span class="tag">le plus protecteur</span></h3><p>Android renforcé, sans Google par défaut, pour les Google Pixel récents. Les applis Google peuvent être ajoutées dans un « bac à sable » si on en a vraiment besoin. <a href="https://grapheneos.org/">grapheneos.org</a></p></div>
+    <div class="card"><h3>/e/OS ou LineageOS</h3><p>Pour beaucoup d'autres modèles. /e/OS se vend aussi préinstallé sur des téléphones reconditionnés ou neufs (Murena, Fairphone). <a href="https://e.foundation/">e.foundation</a> · <a href="https://lineageos.org/">lineageos.org</a></p></div>
+    <div class="card"><h3>Garder son Android</h3><p>Sans rien installer : on remplace les applis Google une par une (étape 3) et on fait les réglages de l'étape 5. Moins complet, mais déjà très utile.</p></div>
+  </div>
+  <ul class="todo">
+    <li><label><input type="checkbox" id="c-modele"><div><b>Vérifier son modèle de téléphone</b><span>Paramètres › À propos du téléphone. Comparer avec les listes de compatibilité de GrapheneOS, /e/OS ou LineageOS.</span></div></label></li>
+    <li><label><input type="checkbox" id="c-choix"><div><b>Choisir : nouveau système, ou Android allégé</b><span>Changer de système efface le téléphone : faire d'abord l'étape 4 (récupérer ses données).</span></div></label></li>
+  </ul>
+</section>
+
+<section class="step" id="etape-2" data-title="L'installation">
+  <header><div class="num">2</div><div>
+    <h2>Installer GrapheneOS (si tu l'as choisi)</h2>
+    <p class="lead">L'installation se fait depuis un navigateur sur ordinateur, avec un câble USB, en une trentaine de minutes. Le site officiel guide chaque écran.</p>
+  </div></header>
+  <ul class="todo">
+    <li><label><input type="checkbox" id="c-sauve"><div><b>Sauvegarder photos, contacts et messages</b><span>Voir l'étape 4. L'installation efface tout le téléphone.</span></div></label></li>
+    <li><label><input type="checkbox" id="c-oem"><div><b>Activer le « déverrouillage OEM »</b><span>Paramètres › À propos › appuyer 7 fois sur « Numéro de build », puis Options pour les développeurs › Déverrouillage OEM.</span></div></label></li>
+    <li><label><input type="checkbox" id="c-web"><div><b>Suivre l'installateur web officiel</b><span><a href="https://grapheneos.org/install/web">grapheneos.org/install/web</a>, depuis Chrome, Edge ou Brave sur l'ordinateur (il faut WebUSB).</span></div></label></li>
+    <li><label><input type="checkbox" id="c-relock"><div><b>Reverrouiller le chargeur de démarrage</b><span>Dernière étape de l'installateur : elle protège le téléphone en cas de vol. Ne pas la sauter.</span></div></label></li>
+  </ul>
+  <div class="note">Un doute à une étape ? On ne débranche jamais le téléphone pendant une écriture. Le forum et le salon de discussion de GrapheneOS répondent vite, en anglais.</div>
+</section>
+
+<section class="step" id="etape-3" data-title="Les applis">
+  <header><div class="num">3</div><div>
+    <h2>Remplacer les applis Google</h2>
+    <p class="lead">D'abord un magasin d'applis libres, puis une appli à la fois. Pas besoin de tout changer le même jour.</p>
+  </div></header>
+  <div class="grid2">
+    <div class="card"><h3>F-Droid</h3><p>Le magasin historique des applis libres, vérifiées et compilées par F-Droid. <a href="https://f-droid.org/">f-droid.org</a></p></div>
+    <div class="card"><h3>Obtainium</h3><p>Installe et met à jour les applis directement depuis leur page GitHub, GitLab ou Codeberg, sans intermédiaire.</p></div>
+    <div class="card"><h3>Accrescent</h3><p>Un magasin récent, axé sur la sécurité, proposé sur GrapheneOS.</p></div>
+  </div>
+  <ul class="todo">
+    <li><label><input type="checkbox" id="c-store"><div><b>Installer un magasin libre</b><span>F-Droid ou Obtainium (ou les deux).</span></div></label></li>
+    <li><label><input type="checkbox" id="c-apps"><div><b>Remplacer au moins trois applis Google</b><span>Navigateur, cartes et clavier sont les plus bavards : commencer par eux.</span></div></label></li>
+  </ul>
+  <input class="search" id="q" type="search" placeholder="Chercher (ex. photos, cartes, Gmail…)" aria-label="Chercher une appli">
+  <div class="filters" id="cats" role="group" aria-label="Catégories"></div>
+  <table class="apps">
+    <thead><tr><th>Au lieu de</th><th>Applis libres ou respectueuses</th></tr></thead>
+    <tbody id="apps"></tbody>
+  </table>
+  <p class="empty" id="none" hidden>Rien trouvé : essaie un autre mot.</p>
+  <p class="lead" style="font-size:14.5px">« Libre » : code ouvert et vérifiable. Les applis marquées <span class="tag">sans pistage</span> ne sont pas toutes libres, mais n'envoient pas tes données à des tiers. Liste indicative, à vérifier au moment d'installer.</p>
+</section>
+
+<section class="step" id="etape-4" data-title="Tes données">
+  <header><div class="num">4</div><div>
+    <h2>Récupérer ses données, puis faire le ménage</h2>
+    <p class="lead">Google permet de tout télécharger avec Google Takeout. On garde une copie, puis on supprime ce qui ne sert plus.</p>
+  </div></header>
+  <ul class="todo">
+    <li><label><input type="checkbox" id="c-takeout"><div><b>Télécharger ses données avec Google Takeout</b><span><a href="https://takeout.google.com/">takeout.google.com</a> : photos, contacts, agenda, mails, fichiers Drive. L'archive arrive par mail, parfois après plusieurs heures.</span></div></label></li>
+    <li><label><input type="checkbox" id="c-import"><div><b>Importer contacts et agenda</b><span>Contacts au format .vcf, agenda au format .ics : les applis de l'étape 3 savent les lire.</span></div></label></li>
+    <li><label><input type="checkbox" id="c-histo"><div><b>Supprimer l'historique des positions et des activités</b><span><a href="https://myactivity.google.com/">myactivity.google.com</a> : tout supprimer, et régler la suppression automatique.</span></div></label></li>
+    <li><label><input type="checkbox" id="c-mail"><div><b>Changer d'adresse mail petit à petit</b><span>Une nouvelle adresse (Proton, Tuta…), puis on met à jour ses comptes au fil des connexions. Garder l'ancienne quelques mois avec un transfert.</span></div></label></li>
+    <li><label><input type="checkbox" id="c-compte"><div><b>Supprimer le compte Google (facultatif)</b><span>Quand plus rien n'en dépend : myaccount.google.com › Données et confidentialité › Supprimer votre compte Google.</span></div></label></li>
+  </ul>
+  <div class="note">Les entreprises qui ont des données sur toi doivent te les communiquer ou les effacer si tu le demandes (RGPD, articles 15 et 17), en un mois. La <a href="https://www.cnil.fr/fr/modele/courrier/exercer-son-droit-dacces">CNIL propose des modèles de lettres</a>.</div>
+</section>
+
+<section class="step" id="etape-5" data-title="Les réglages">
+  <header><div class="num">5</div><div>
+    <h2>Régler son téléphone</h2>
+    <p class="lead">Cinq réglages qui coupent une bonne partie du pistage, même sur un Android classique. Les noms des menus varient un peu selon les marques.</p>
+  </div></header>
+  <ul class="todo">
+    <li><label><input type="checkbox" id="c-pub"><div><b>Supprimer l'identifiant publicitaire</b><span>Paramètres › Confidentialité › Annonces › Supprimer l'identifiant publicitaire.</span></div></label></li>
+    <li><label><input type="checkbox" id="c-perm"><div><b>Revoir les autorisations</b><span>Paramètres › Confidentialité › Gestionnaire d'autorisations : localisation, micro, caméra, contacts. Choisir « Seulement pendant l'utilisation » ou « Refuser ».</span></div></label></li>
+    <li><label><input type="checkbox" id="c-loc"><div><b>Localisation approximative par défaut</b><span>Une appli météo n'a pas besoin de ta position exacte : décocher « Position exacte » pour elle.</span></div></label></li>
+    <li><label><input type="checkbox" id="c-dns"><div><b>Activer un DNS privé</b><span>Paramètres › Réseau › DNS privé › nom d'hôte, par exemple <code>dns.quad9.net</code> : il chiffre tes requêtes et bloque des sites malveillants.</span></div></label></li>
+    <li><label><input type="checkbox" id="c-scan"><div><b>Couper la recherche Wi-Fi et Bluetooth en arrière-plan</b><span>Paramètres › Localisation › Services de localisation : sinon le téléphone balaie les réseaux autour de lui même Wi-Fi coupé.</span></div></label></li>
+  </ul>
+</section>
+
+<section class="step" id="etape-6" data-title="Les sauvegardes">
+  <header><div class="num">6</div><div>
+    <h2>Sauvegarder sans cloud</h2>
+    <p class="lead">Sans Google Photos ni Drive, il faut un autre filet de sécurité. Le plus simple : une copie chiffrée vers son propre ordinateur.</p>
+  </div></header>
+  <ul class="todo">
+    <li><label><input type="checkbox" id="c-photos"><div><b>Copier ses photos sur l'ordinateur, chiffrées</b><span>Par exemple avec <a href="https://github.com/TmzVQS/DomoTech">DomoTech</a> (Wi-Fi de la maison, chiffrement sur le téléphone) ou Syncthing.</span></div></label></li>
+    <li><label><input type="checkbox" id="c-systeme"><div><b>Activer la sauvegarde du système</b><span>Sur GrapheneOS : Seedvault, vers une clé USB ou un dossier, protégée par une phrase de 12 mots à noter sur papier.</span></div></label></li>
+    <li><label><input type="checkbox" id="c-321"><div><b>Garder une deuxième copie ailleurs</b><span>Un disque externe rangé chez quelqu'un de confiance. Une sauvegarde à un seul endroit n'en est pas vraiment une.</span></div></label></li>
+  </ul>
+</section>
+
+<section class="step" id="etape-7" data-title="Au quotidien">
+  <header><div class="num">7</div><div>
+    <h2>Garder les bonnes habitudes</h2>
+    <p class="lead">Le plus dur est fait. Quelques réflexes suffisent pour ne pas revenir en arrière.</p>
+  </div></header>
+  <ul class="todo">
+    <li><label><input type="checkbox" id="c-maj"><div><b>Faire les mises à jour</b><span>Système et applis : elles corrigent des failles de sécurité.</span></div></label></li>
+    <li><label><input type="checkbox" id="c-mdp"><div><b>Utiliser un gestionnaire de mots de passe et la double authentification</b><span>Un mot de passe différent par site ; les codes à 6 chiffres dans une appli comme Aegis.</span></div></label></li>
+    <li><label><input type="checkbox" id="c-exodus"><div><b>Vérifier une appli avant de l'installer</b><span><a href="https://reports.exodus-privacy.eu.org/fr/">Exodus Privacy</a> liste les traqueurs et les autorisations de chaque appli Android.</span></div></label></li>
+    <li><label><input type="checkbox" id="c-aide"><div><b>Aider un proche à faire pareil</b><span>Partager cette page, ou l'utiliser comme support d'atelier.</span></div></label></li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>Sans Google</b> est un guide libre et sans publicité. Il n'est lié à aucune des applis ou entreprises citées. Une erreur, une appli à ajouter ? <a href="https://github.com/TmzVQS/SansGoogle/issues">Ouvrir un ticket</a> ou proposer une modification sur <a href="https://github.com/TmzVQS/SansGoogle">GitHub</a>.</p>
+    <p>Texte sous licence CC BY-SA 4.0, code sous licence MIT : tu peux le réutiliser, y compris pour un atelier.</p>
+  </div>
+</footer>
+
+<script>
+{
+const apps = [
+  ["Navigation", "Chrome", [["Vanadium", "inclus dans GrapheneOS"], ["IronFox", "basé sur Firefox", "https://ironfoxoss.org/"], ["Firefox", "avec uBlock Origin", "https://www.mozilla.org/firefox/"]]],
+  ["Navigation", "Google Maps", [["CoMaps", "cartes hors ligne, OpenStreetMap", "https://www.comaps.app/"], ["Organic Maps", "", "https://organicmaps.app/"], ["OsmAnd", "très complet, randonnée", "https://osmand.net/"]]],
+  ["Navigation", "Recherche Google", [["DuckDuckGo", "", "https://duckduckgo.com/"], ["Qwant", "moteur européen", "https://www.qwant.com/"], ["Startpage", "résultats Google sans pistage", "https://www.startpage.com/"]]],
+  ["Communication", "Gmail", [["Proton Mail", "chiffré, Suisse", "https://proton.me/mail"], ["Tuta", "chiffré, Allemagne", "https://tuta.com/"], ["Thunderbird", "pour une adresse existante", "https://www.thunderbird.net/"]]],
+  ["Communication", "Messages", [["Signal", "messagerie chiffrée", "https://signal.org/"], ["QUIK", "SMS", "https://f-droid.org/packages/dev.octoshrimpy.quik/"]]],
+  ["Communication", "Contacts, Téléphone", [["Fossify Contacts", "", "https://f-droid.org/packages/org.fossify.contacts/"], ["Fossify Phone", "", "https://f-droid.org/packages/org.fossify.phone/"]]],
+  ["Organisation", "Agenda", [["Calendrimoi", "hors ligne, saisie en langage naturel", "https://github.com/TmzVQS/Calendrimoi"], ["Fossify Calendar", "", "https://f-droid.org/packages/org.fossify.calendar/"], ["DAVx⁵", "synchronise avec un agenda en ligne", "https://www.davx5.com/"]]],
+  ["Organisation", "Drive, Docs", [["Proton Drive", "chiffré", "https://proton.me/drive"], ["Nextcloud", "chez soi ou chez un hébergeur associatif", "https://nextcloud.com/"], ["Collabora Office", "", "https://www.collaboraonline.com/"]]],
+  ["Organisation", "Keep", [["Joplin", "notes chiffrées", "https://joplinapp.org/"], ["Fossify Notes", "", "https://f-droid.org/packages/org.fossify.notes/"]]],
+  ["Organisation", "Fichiers de Google", [["Fichiers", "coffre-fort chiffré, pensé pour GrapheneOS", "https://github.com/TmzVQS/Fichiers"], ["Material Files", "", "https://f-droid.org/packages/me.zhanghai.android.files/"], ["Fossify File Manager", "", "https://f-droid.org/packages/org.fossify.filemanager/"]]],
+  ["Photos", "Google Photos", [["Pellicule", "recherche et visages analysés sur le téléphone", "https://github.com/TmzVQS/Pellicule"], ["Aves", "", "https://f-droid.org/packages/deckers.thibault.aves.libre/"], ["Fossify Gallery", "", "https://f-droid.org/packages/org.fossify.gallery/"]]],
+  ["Photos", "Sauvegarde Google One", [["DomoTech", "photos et sauvegardes chiffrées vers l'ordinateur", "https://github.com/TmzVQS/DomoTech"], ["Syncthing", "synchronisation entre ses appareils", "https://syncthing.net/"]]],
+  ["Photos", "Appareil photo", [["Appareil photo de GrapheneOS", "inclus, lit aussi les QR codes"]]],
+  ["Santé", "Google Fit, Santé", [["Moni-vie", "centre de santé, rapport PDF pour le médecin", "https://github.com/TmzVQS/Monivie"], ["Medifiche", "pilulier, fiche pour le médecin", "https://github.com/TmzVQS/Medifiche"], ["Nutrifood", "recettes, journal alimentaire, relevé pour le nutritionniste", "https://github.com/TmzVQS/Nutrifood"]]],
+  ["Santé", "Météo Google", [["Nuage", "suit l'endroit où tu es, sans Google", "https://github.com/TmzVQS/Nuage"], ["Breezy Weather", "", "https://github.com/breezy-weather/breezy-weather"]]],
+  ["Sécurité", "Google Authenticator", [["Aegis", "codes à 6 chiffres, sauvegarde chiffrée", "https://getaegis.app/"], ["Ente Auth", "", "https://ente.io/auth/"]]],
+  ["Sécurité", "Gestionnaire de mots de passe Google", [["Bitwarden", "", "https://bitwarden.com/"], ["KeePassDX", "fichier local", "https://www.keepassdx.com/"], ["Proton Pass", "", "https://proton.me/pass"]]],
+  ["Sécurité", "Clavier Gboard", [["HeliBoard", "aucun accès à Internet", "https://f-droid.org/packages/helium314.keyboard/"], ["FUTO Keyboard", "saisie vocale sur le téléphone", "https://keyboard.futo.org/", true]]],
+  ["Sécurité", "Play Store", [["F-Droid", "", "https://f-droid.org/"], ["Obtainium", "", "https://github.com/ImranR98/Obtainium"], ["Aurora Store", "applis du Play Store sans compte Google", "https://f-droid.org/packages/com.aurora.store/"]]],
+];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const cats = ["Tout", ...new Set(apps.map(a => a[0]))];
+let cat = "Tout";
+const tbody = document.getElementById("apps"), q = document.getElementById("q"), none = document.getElementById("none");
+const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+function renderApps() {
+  const t = norm(q.value.trim());
+  const rows = apps.filter(a => (cat === "Tout" || a[0] === cat) &&
+    (!t || norm(a[0] + " " + a[1] + " " + a[2].map(x => x.slice(0, 2).join(" ")).join(" ")).includes(t)));
+  tbody.innerHTML = rows.map(([, g, alts]) => `<tr><td>${esc(g)}</td><td><div class="alt">${alts.map(([n, d, u, notFree]) =>
+    `<span>${u ? `<a href="${esc(u)}">${esc(n)}</a>` : `<b>${esc(n)}</b>`}${notFree ? ' <span class="tag">sans pistage</span>' : ""}${d ? ` <small>${esc(d)}</small>` : ""}</span>`).join("")}</div></td></tr>`).join("");
+  none.hidden = rows.length > 0;
+}
+document.getElementById("cats").innerHTML = cats.map(c => `<button type="button" aria-pressed="${c === cat}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+document.getElementById("cats").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  cat = b.dataset.c;
+  for (const x of document.querySelectorAll("#cats button")) x.setAttribute("aria-pressed", String(x === b));
+  renderApps();
+});
+q.addEventListener("input", renderApps);
+renderApps();
+
+// Progression : seulement dans ce navigateur
+const KEY = "sansgoogle.coches";
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { saved = {}; }
+const boxes = [...document.querySelectorAll(".todo input")];
+const sections = [...document.querySelectorAll("section.step")];
+document.getElementById("nav").innerHTML = sections.map((s, i) =>
+  `<a href="#${s.id}" data-s="${s.id}"><span class="n">${i + 1}</span>${esc(s.dataset.title)}</a>`).join("");
+function update() {
+  const n = boxes.filter(b => b.checked).length;
+  document.getElementById("done").textContent = n;
+  document.getElementById("total").textContent = boxes.length;
+  document.getElementById("fill").style.width = (100 * n / boxes.length) + "%";
+  for (const s of sections) {
+    const bs = [...s.querySelectorAll(".todo input")];
+    document.querySelector(`#nav a[data-s="${s.id}"]`).classList.toggle("done", bs.length > 0 && bs.every(b => b.checked));
+  }
+}
+for (const b of boxes) {
+  b.checked = !!saved[b.id];
+  b.addEventListener("change", () => {
+    saved[b.id] = b.checked;
+    try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+    update();
+  });
+}
+document.getElementById("reset").addEventListener("click", () => {
+  saved = {}; for (const b of boxes) b.checked = false;
+  try { localStorage.removeItem(KEY); } catch (e) {}
+  update();
+});
+update();
+}
+</script>
+</body>
+</html>
