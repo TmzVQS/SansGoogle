@@ -10,6 +10,8 @@ Un guide en français, en sept étapes, pour reprendre la main sur son télépho
 6. sauvegarder sans cloud ;
 7. garder les bonnes habitudes.
 
+<img src="docs/ordinateur.png" width="72%" alt="Le guide sur ordinateur"> <img src="docs/telephone.png" width="24%" alt="Le guide sur téléphone">
+
 **À lire en ligne : https://tmzvqs.github.io/SansGoogle/**
 
 Une seule page HTML, sans police, script ni ressource externe : elle ne contacte aucun site. Les cases cochées restent dans le navigateur (`localStorage`).
